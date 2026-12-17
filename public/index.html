@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PCB Factory at Hack Club HQ</title>
+  <meta name="description" content="Design your own circuit board in KiCad or your browser. At 300 RSVPs, Hack Club makes it at HQ and mails it to you with the parts.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hack Club">
+  <meta property="og:title" content="You ship a board design. We ship you the board.">
+  <meta property="og:description" content="Design your own circuit board in KiCad or your browser. At 300 RSVPs, Hack Club makes it at HQ and mails it to you with the parts.">
+  <meta property="og:url" content="{{origin}}/">
+  <meta property="og:image" content="{{origin}}/media/blinky-share.jpg">
+  <meta property="og:image:width" content="800">
+  <meta property="og:image:height" content="600">
+  <meta property="og:image:alt" content="A red maple-leaf-shaped Blinky Board on a wooden table">
+  <link rel="preload" href="/media/blinky-poster.webp" as="image">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ec3750">
+  <link rel="icon" href="https://assets.hackclub.com/favicon.ico">
+  <link rel="preload" href="https://assets.hackclub.com/fonts/Phantom_Sans_0.7/Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="flag" href="https://hackclub.com/" aria-label="Hack Club">
+    <img src="https://assets.hackclub.com/flag-orpheus-top.svg" alt="" width="128" height="72">
+  </a>
+
+  <main>
+    <section class="hero">
+      <div class="garland" id="garland" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <h1>You ship a board design, we ship you the board!</h1>
+        <p class="lede">Design your own circuit board, and we’ll make it at HQ and mail it to you with the parts to solder!</p>
+
+        <form class="rsvp" id="rsvp" method="post" action="/api/rsvp" novalidate>
+          <label class="sr-only" for="email">Email</label>
+          <div class="rsvp-field">
+            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Your email" required aria-describedby="form-status form-note">
+            <button type="submit">RSVP</button>
+          </div>
+          <input class="trap" name="hp_x7" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+        <p class="form-note" id="form-note">Free for teens 13–18, shipping included. We’ll email you when it unlocks.</p>
+
+        <div class="meter" id="meter" data-state="loading">
+          <div class="strand" id="leds" role="progressbar" aria-labelledby="meter-label" aria-valuemin="0" aria-valuemax="300" aria-valuenow="0"></div>
+          <div class="meter-why" id="meter-why" tabindex="0" aria-describedby="meter-tip">
+            <p class="meter-count" id="meter-label"><strong id="count">0</strong><span id="meter-text"> of <span id="goal">300</span> RSVPs</span></p>
+          </div>
+          <p class="meter-tip" id="meter-tip" role="tooltip">Making boards at HQ takes a machine, and it only pays for itself after about 300 boards. So submissions will unlock once we reach that number!</p>
+          <div class="share" id="share" hidden>
+            <p id="share-text">Send this to a friend who’d build one!</p>
+            <button type="button" class="share-button" id="share-button"><img src="https://icons.hackclub.com/api/icons/white/share" alt="" width="20" height="20"><span id="share-label">Copy link</span></button>
+          </div>
+        </div>
+      </div>
+
+      <figure class="hero-media">
+        <video id="hero-video" src="/media/blinky.mp4" poster="/media/blinky-poster.webp" width="400" height="712" autoplay muted loop playsinline preload="auto" aria-label="A red maple-leaf-shaped Blinky Board with its LEDs lighting up one after another"></video>
+      </figure>
+    </section>
+
+    <section class="steps" aria-labelledby="steps-title">
+      <h2 id="steps-title">How it works</h2>
+      <ol>
+        <li>
+          <h3>RSVP</h3>
+          <p>Show us you're interested! Submissions will unlock once we reach 300 RSVPs, so make sure you RSVP ^^</p>
+        </li>
+        <li>
+          <h3>Design your PCB</h3>
+        </li>
+        <li>
+          <h3>We hit 300</h3>
+          <p>Submissions open! Submit your board design and we will make it at HQ!</p>
+        </li>
+        <li>
+          <h3>Get it in the mail</h3>
+          <p>We ship you the board along with the parts.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="blinky" aria-labelledby="blinky-title">
+      <div class="section-head">
+        <h2 id="blinky-title">Not sure what to make?</h2>
+        <p>Any shape works! Here are a few cool ones. (You can use them for inspiration, but your design has to be unique!)</p>
+      </div>
+      <div class="shapes">
+        <div class="shapes-track" id="shapes-track">
+          <img src="/media/bat-3d.webp" alt="3D preview of a bat-shaped LED board" width="1200" height="634">
+          <img src="/media/keychain-dragon.webp" alt="3D render of a dragon-shaped keychain board" width="500" height="360">
+          <img src="/media/keychain-cat.webp" alt="3D render of a cat-shaped keychain board" width="348" height="360">
+          <img src="/media/keychain-owl.webp" alt="3D render of an owl-shaped keychain board" width="472" height="360">
+          <img src="/media/sdcard-centered.webp" alt="3D render of a board shaped like a microSD card" width="606" height="360">
+        </div>
+      </div>
+      <div class="starter">
+        <h3>The easiest start: a Blinky</h3>
+        <p>A board that chases 10 LEDs in a loop, in any shape you draw. The guide starts from zero, no experience needed.</p>
+        <p class="guide-links">
+          <a class="guide-link" href="/guide?editor=kicad">Blinky guide (KiCad)</a>
+          <a class="guide-link" href="/guide?editor=easyeda">Blinky guide (EasyEDA, in your browser)</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <details name="faq">
+        <summary>What are the requirements?</summary>
+        <ul>
+          <li><strong>Your own design:</strong> a custom outline and custom art, so a copy of the guide’s board won’t be approved.</li>
+          <li><strong>One change of your own:</strong> something beyond the guide, like a different LED pattern or layout.</li>
+          <li><strong>Your files:</strong> a GitHub repo with your KiCad or EasyEDA project and a 3D render of the board.</li>
+          <li><strong>Single-sided:</strong> copper on one side only, so no vias.</li>
+          <li><strong>Through-hole parts:</strong> parts with wire legs that go through the board. No surface-mount parts.</li>
+          <li><strong>Simple boards:</strong> no multilayer designs or tightly spaced pins.</li>
+        </ul>
+        <p>Exact rules, like drill sizes, trace widths and board size, come out before submissions open!</p>
+      </details>
+      <details name="faq">
+        <summary>Does it cost anything?</summary>
+        <p>No. Your board, the parts and shipping are free. If your country charges customs or import fees, those aren’t covered.</p>
+      </details>
+      <details name="faq">
+        <summary>Do you ship outside the US?</summary>
+        <p>Yes, we plan to ship worldwide. That could change before launch; if it does, we’ll say so here.</p>
+      </details>
+      <details name="faq">
+        <summary>Do I need to know electronics?</summary>
+        <p>No. The Blinky guide starts from zero and explains each part as you add it!</p>
+      </details>
+      <details name="faq">
+        <summary>Can I do this on a Chromebook?</summary>
+        <p>Yes. The Blinky guide has an EasyEDA version that runs in the browser, so you don’t need to install anything.</p>
+      </details>
+      <details name="faq">
+        <summary>Can I make something other than a Blinky?</summary>
+        <p>Yes, as long as it meets the requirements. The Blinky is the starting point.</p>
+      </details>
+      <details name="faq">
+        <summary>Can I submit more than one design?</summary>
+        <p>Yes, as many as you want.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="garland" aria-hidden="true"></div>
+    <div class="footer-inner">
+      <p class="footer-made">Made by teenagers, for teenagers at <a href="https://hackclub.com/">Hack Club</a>.</p>
+      <nav class="footer-links" aria-label="Footer">
+        <ul>
+          <li><a href="https://hackclub.com/">Hack Club</a></li>
+          <li><a href="https://hackclub.com/slack/">Slack</a></li>
+          <li><a href="https://hackclub.com/clubs/">Clubs</a></li>
+          <li><a href="https://hackathons.hackclub.com/">Hackathons</a></li>
+        </ul>
+        <ul>
+          <li><a href="https://forms.hackclub.com/bounty">Fulfillment bounty</a></li>
+          <li><a href="https://security.hackclub.com/">Security bounty</a></li>
+          <li><a href="https://hackclub.com/conduct">Code of Conduct</a></li>
+          <li><a href="https://hackclub.com/privacy-and-terms">Privacy &amp; Terms</a></li>
+        </ul>
+      </nav>
+      <p class="footer-legal">© 2026 Hack Club. Registered under The Hack Foundation, a 501(c)(3) nonprofit (EIN: 81-2908499).</p>
+    </div>
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

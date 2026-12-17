@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blinky Board guide · PCB Factory at Hack Club HQ</title>
+  <meta name="description" content="Design a Blinky Board, a 555 LED chaser, in KiCad or EasyEDA. Draw the schematic, lay out the board and put your files on GitHub.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Hack Club">
+  <meta property="og:title" content="Blinky Board guide">
+  <meta property="og:description" content="Design a 555 LED chaser in KiCad or EasyEDA, step by step.">
+  <meta property="og:url" content="{{origin}}/guide">
+  <meta property="og:image" content="{{origin}}/media/blinky-share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ec3750">
+  <link rel="icon" href="https://assets.hackclub.com/favicon.ico">
+  <link rel="preload" href="https://assets.hackclub.com/fonts/Phantom_Sans_0.7/Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="guide-page">
+  <a class="flag" href="https://hackclub.com/" aria-label="Hack Club">
+    <img src="https://assets.hackclub.com/flag-orpheus-top.svg" alt="" width="128" height="72">
+  </a>
+
+  <main class="guide">
+    <header class="guide-head">
+      <a class="back" href="/">← PCB Factory</a>
+      <h1>Blinky Board guide</h1>
+      <p class="byline"><span data-ed="kicad">Guide by Tanishq Goyal</span><span data-ed="easyeda">Guide by CAN</span></p>
+      <p class="lede">Build a 555 LED chaser: ten LEDs that light up one after another, at a speed you set with a knob. You’ll draw the circuit, shape the board, and put your files on GitHub.</p>
+    </header>
+
+    <div class="editor-switch" role="radiogroup" aria-label="Design tool">
+      <span class="editor-switch-label">Design in</span>
+      <input type="radio" name="editor" id="ed-kicad" value="kicad" checked>
+      <label for="ed-kicad">KiCad</label>
+      <input type="radio" name="editor" id="ed-easyeda" value="easyeda">
+      <label for="ed-easyeda">EasyEDA <span>in your browser</span></label>
+    </div>
+
+    <div class="guide-body">
+      <nav class="toc" aria-label="Steps">
+        <ol>
+          <li><a href="#build">What you’ll build</a></li>
+          <li><a href="#repo">Make a GitHub repo</a></li>
+          <li><a href="#project">Start your project</a></li>
+          <li><a href="#schematic">Draw the schematic</a></li>
+          <li><a href="#wiring">Wire the circuit</a></li>
+          <li data-ed="kicad"><a href="#footprints">Add the CD4017 footprint</a></li>
+          <li><a href="#outline">Shape your board</a></li>
+          <li><a href="#placing">Place your parts</a></li>
+          <li><a href="#routing">Route the traces</a></li>
+          <li><a href="#art">Add your art</a></li>
+          <li><a href="#drc">Run the design rules check</a></li>
+          <li><a href="#export">Export your files</a></li>
+          <li><a href="#upload">Upload to GitHub</a></li>
+          <li><a href="#submit">Submit your design</a></li>
+        </ol>
+      </nav>
+
+      <article class="steps-body">
+        <section id="build">
+          <h2>What you’ll build</h2>
+          <p>A 555 timer sends a steady pulse to a 4017 counter, and the counter lights ten LEDs in turn. Turning the potentiometer speeds the chase up or slows it down.</p>
+          <figure class="shot shot-tall">
+            <video src="/media/guide/blinky-chaser.mp4" poster="/media/guide/blinky-chaser-poster.webp" width="400" height="711" autoplay muted loop playsinline aria-label="A finished Blinky Board with its LEDs lighting up in a loop"></video>
+          </figure>
+          <p>This is the whole circuit. You’ll build it one piece at a time.</p>
+          <figure class="shot"><img src="/media/guide/e089878c05.webp" alt="Full Blinky schematic: a 555 timer, a CD4017 counter, ten LEDs, resistors, capacitors and a potentiometer" width="1000" height="563" loading="lazy"></figure>
+          <h3>What you’ll do</h3>
+          <ol class="plain-list">
+            <li data-ed="kicad">Install <a href="https://www.kicad.org/" target="_blank" rel="noopener">KiCad</a> and make a <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a> account</li>
+            <li data-ed="easyeda">Make an <a href="https://easyeda.com/" target="_blank" rel="noopener">EasyEDA</a> account and a <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a> account</li>
+            <li>Draw the schematic</li>
+            <li>Lay out the board</li>
+            <li>Put your files on GitHub</li>
+            <li>Submit your design</li>
+          </ol>
+        </section>
+
+        <section id="repo">
+          <h2>Make a GitHub repo</h2>
+          <p>GitHub is where your design lives so others can see it. Sign in and create a new repository.</p>
+          <figure class="shot"><img src="/media/guide/8c2a28ed68.webp" alt="GitHub's menu with New repository selected" width="1000" height="536" loading="lazy"></figure>
+          <ul>
+            <li><strong>Name it</strong> anything you like, such as “555 Chaser”.</li>
+            <li><strong>Add a short description.</strong></li>
+            <li><strong>Make it public.</strong></li>
+            <li><strong>Turn on “Add a README”</strong> so people can see what you made.</li>
+          </ul>
+          <figure class="shot"><img src="/media/guide/86cd75d246.webp" alt="GitHub's create repository form filled in, set to public with a README" width="1000" height="1095" loading="lazy"></figure>
+        </section>
+
+        <section id="project">
+          <h2>Start your project</h2>
+          <div data-ed="kicad">
+            <p>In KiCad, choose <kbd>File → New Project</kbd>, then pick a name and a folder.</p>
+            <p>A board design has two halves. The <strong>schematic</strong> shows what connects to what, like a wiring diagram. The <strong>PCB</strong> is the physical board: where each part sits and how the copper runs between them. Double-click the schematic file to start there.</p>
+          </div>
+          <div data-ed="easyeda">
+            <p>Go to <a href="https://easyeda.com/editor" target="_blank" rel="noopener">easyeda.com/editor</a> and choose <kbd>Design Online → STD Edition</kbd>. The Standard edition keeps things simple.</p>
+            <figure class="shot"><img src="/media/guide/a83f8d3eb5.webp" alt="EasyEDA's Design Online menu with STD Edition highlighted" width="1000" height="472" loading="lazy"></figure>
+            <p>Click <kbd>New Project</kbd>, give it a name, and save.</p>
+            <figure class="shot"><img src="/media/guide/49fcf0556c.webp" alt="EasyEDA's New Project dialog" width="1000" height="444" loading="lazy"></figure>
+          </div>
+        </section>
+
+        <section id="schematic">
+          <h2>Draw the schematic</h2>
+          <p>This is the schematic editor, where you draw the circuit.</p>
+          <figure class="shot" data-ed="kicad"><img src="/media/guide/425d3c5097.webp" alt="KiCad's empty schematic editor" width="1000" height="543" loading="lazy"></figure>
+          <figure class="shot" data-ed="easyeda"><img src="/media/guide/8cc3b535f2.webp" alt="EasyEDA's schematic editor with its main tools labeled" width="1000" height="486" loading="lazy"></figure>
+          <p>These are the parts you’ll use. IC means integrated circuit, a chip.</p>
+          <figure class="shot"><img src="/media/guide/d91b426a70.webp" alt="Photos of each part: 555 timer, CD4017, header pins, capacitors, resistors, potentiometer and an LED" width="1000" height="475" loading="lazy"></figure>
+          <p>In a schematic, each part is drawn as a symbol:</p>
+          <figure class="shot" data-ed="kicad"><img src="/media/guide/c754773515.webp" alt="The schematic symbol for each part in KiCad" width="1000" height="703" loading="lazy"></figure>
+          <figure class="shot" data-ed="easyeda"><img src="/media/guide/ca8bd83095.webp" alt="The schematic symbol for each part in EasyEDA" width="1000" height="426" loading="lazy"></figure>
+
+          <div data-ed="kicad">
+            <p>To place a symbol, press <kbd>A</kbd> and search for it, for example “NE555P”.</p>
+            <figure class="shot"><img src="/media/guide/3e3b36d047.webp" alt="KiCad's symbol chooser with NE555P found" width="1000" height="362" loading="lazy"></figure>
+            <p>Place each of these:</p>
+            <ul>
+              <li><strong><a href="https://www.ti.com/lit/ds/symlink/ne555.pdf" target="_blank" rel="noopener">NE555P</a></strong>: the 555 timer that makes the pulse.</li>
+              <li><strong>CD4017</strong>: the counter that lights each LED in turn.</li>
+              <li><strong>Conn_01x02_Socket</strong> and <strong>Conn_01x01_Socket</strong>: header pins. The two-pin one powers the board; the single pin is handy for testing.</li>
+              <li><strong>C_Polarized</strong>: an electrolytic capacitor. It has a direction, so mind which way it goes.</li>
+              <li><strong>C</strong>: a regular capacitor.</li>
+              <li><strong>R</strong>, twice: a 1 kΩ resistor and a 470 Ω resistor. Double-click a resistor to set its value.</li>
+              <li><strong>RV</strong>: the potentiometer, a resistor you can turn to change the speed.</li>
+              <li><strong>LED</strong>, ten of them.</li>
+            </ul>
+          </div>
+          <div data-ed="easyeda">
+            <p>To place a part, click <kbd>Library</kbd>, search for its part number, click it and choose <kbd>Place</kbd>.</p>
+            <figure class="shot"><img src="/media/guide/4f0fc7ce84.webp" alt="EasyEDA's Library panel with a part found by its number" width="1000" height="462" loading="lazy"></figure>
+            <p>Place each of these:</p>
+            <ul>
+              <li><strong>C46749</strong>: the 555 timer that makes the pulse.</li>
+              <li><strong>C32710674</strong>: the 4017 counter that lights each LED in turn.</li>
+              <li><strong>C492401</strong>: header pins that power the board.</li>
+              <li><strong>C81276</strong>: a single header pin, handy for testing.</li>
+              <li><strong>C62934</strong>: an electrolytic capacitor. It has a direction, so mind which way it goes.</li>
+              <li><strong>C249157</strong>: a regular capacitor.</li>
+              <li><strong>C713997</strong>: a 1 kΩ resistor.</li>
+              <li><strong>C58592</strong>: a 470 Ω resistor.</li>
+              <li><strong>C118912</strong>: the potentiometer, a resistor you can turn to change the speed.</li>
+              <li><strong>C2895480</strong>: an LED. Place ten.</li>
+            </ul>
+          </div>
+          <p class="tip">Stuck at any point? Ask in the Hack Club Slack.</p>
+        </section>
+
+        <section id="wiring">
+          <h2>Wire the circuit</h2>
+          <div data-ed="kicad">
+            <p>Rather than drawing every wire across the page, give connections <a href="https://www.baldengineer.com/kicad-bus-labels-and-global-labels.html" target="_blank" rel="noopener">labels</a>. Pins with the same label are connected, and the schematic stays easy to read.</p>
+            <h3>Power</h3>
+            <p>Press <kbd>W</kbd> to draw a wire. Connect one pin of the power header to <strong>+5V</strong> and the other to <strong>GND</strong>, the ground that every current returns to.</p>
+            <h3>The 555 timer</h3>
+            <p>A 555 can run in three modes. <strong>Monostable</strong> turns on for a set time after a trigger, like a kitchen timer. <strong>Bistable</strong> flips between on and off when you press one of two inputs, like a light switch. <strong>Astable</strong> switches on and off by itself, forever. That’s the one you want: it gives a steady pulse whose speed you can adjust.</p>
+            <p>Wired for astable mode, it looks like this:</p>
+            <figure class="shot"><img src="/media/guide/f4258af8a2.webp" alt="The 555 timer wired in astable mode in KiCad, with the potentiometer, resistor and two capacitors" width="1000" height="646" loading="lazy"></figure>
+            <h3>The 4017 counter</h3>
+            <p>The 555 has one output, so the 4017 fans it out to ten LEDs. Each pulse moves the light to the next one. Connect it like this:</p>
+            <ul>
+              <li><strong>VDD</strong> to +5V</li>
+              <li><strong>VSS</strong> to GND</li>
+              <li><strong>CLK</strong> to the 555’s output, <strong>Q</strong></li>
+              <li><strong>CLEN</strong> to GND. It pauses the counter, which you don’t need.</li>
+              <li><strong>Reset</strong> to GND. Pulling it high would restart the count.</li>
+              <li><strong>Cout</strong> to a no-connect flag. It’s for chaining a second counter.</li>
+            </ul>
+            <p>Connect outputs <strong>Q0</strong> to <strong>Q9</strong> to the ten LEDs. Join all the LED cathodes and run them to GND through the 470 Ω resistor. Only one LED is on at a time, so one resistor is enough to limit its current.</p>
+            <p>To pick a resistor for an LED, use R = (V<sub>supply</sub> − V<sub>f</sub>) ÷ I. With a 5 V supply, an LED that drops about 2 V, and 10 mA of current, that’s 300 Ω. A higher value makes the LED dimmer and easier on the battery; a lower one makes it brighter.</p>
+            <figure class="shot"><img src="/media/guide/939f70e5de.webp" alt="The CD4017 wired to ten LEDs that share one 470 ohm resistor to ground" width="1000" height="1276" loading="lazy"></figure>
+          </div>
+          <div data-ed="easyeda">
+            <p>Arrange the parts like this first. It makes the wiring much easier.</p>
+            <ul>
+              <li>Press <kbd>R</kbd> to rotate a part.</li>
+              <li>Copy and paste to make all ten LEDs.</li>
+              <li>Save often with <kbd>Ctrl + S</kbd> or <kbd>⌘ + S</kbd>.</li>
+            </ul>
+            <figure class="shot"><img src="/media/guide/b86449f89c.webp" alt="All the parts arranged on the EasyEDA schematic, ready to wire" width="1000" height="543" loading="lazy"></figure>
+            <p>Now wire them to match the diagram exactly. A red dot means two wires are joined; wires that only cross must not have one.</p>
+            <ul>
+              <li>Press <kbd>W</kbd>, use the wire button, or click a part’s pin to start a wire.</li>
+              <li>Join the ground side of every LED together.</li>
+              <li>Shortcuts are under <kbd>Settings → Shortcut Key Settings</kbd>.</li>
+            </ul>
+            <figure class="shot"><img src="/media/guide/778ce6cb2c.webp" alt="The fully wired Blinky schematic in EasyEDA" width="1000" height="537" loading="lazy"></figure>
+            <p>Your schematic is done. Save it.</p>
+            <figure class="shot"><img src="/media/guide/5aaf335b6f.webp" alt="The finished EasyEDA schematic" width="1000" height="619" loading="lazy"></figure>
+          </div>
+        </section>
+
+        <section id="footprints" data-ed="kicad">
+          <h2>Add the CD4017 footprint</h2>
+          <p>A footprint is the pattern of pads a part solders onto. A part’s datasheet tells you which one it needs. KiCad doesn’t include one for the CD4017, so add it yourself:</p>
+          <ol>
+            <li>Open the <a href="https://app.ultralibrarian.com/details/15b11d40-103f-11e9-ab3a-0a3560a4cccc/Texas-Instruments/CD4017BE" target="_blank" rel="noopener">CD4017BE page on Ultra Librarian</a> and sign in or make an account.</li>
+            <li>Click <kbd>Download Now</kbd>, choose <strong>KiCad</strong>, then <strong>KiCad v6+</strong>, and download.</li>
+            <li>Put the <code>.kicad_mod</code> file in a folder ending in <code>.pretty</code>. Keeping all your downloaded footprints in one place makes this easier next time.</li>
+            <li>In KiCad, open <kbd>Preferences → Manage Footprint Libraries</kbd> and add that folder.</li>
+          </ol>
+        </section>
+
+        <section id="outline">
+          <h2>Shape your board</h2>
+          <div data-ed="kicad">
+            <p>Press <kbd>F8</kbd>, or click <kbd>Update PCB from Schematic</kbd>, to bring your parts into the board editor. Do this again whenever you change the schematic.</p>
+            <p>Draw your board’s outline on the <code>Edge.Cuts</code> layer. You can draw it with the line and arc tools, or start from a picture:</p>
+            <ol>
+              <li>Find an image of the shape you want.</li>
+              <li>Convert it to a DXF file with an online image-to-DXF converter.</li>
+              <li>Import the DXF into KiCad.</li>
+              <li>Draw a 100 × 100 mm box as a guide, and measure.</li>
+              <li>Scale the outline down until it fits inside the box.</li>
+            </ol>
+            <figure class="shot"><img src="/media/guide/06ae2032f8.webp" alt="A bat-shaped board outline in KiCad's board editor" width="1000" height="478" loading="lazy"></figure>
+          </div>
+          <div data-ed="easyeda">
+            <p>Turn your schematic into a board with <kbd>Design → Convert Schematic to PCB</kbd>.</p>
+            <figure class="shot"><img src="/media/guide/111cd17b9f.webp" alt="EasyEDA's Design menu with Convert Schematic to PCB" width="1000" height="553" loading="lazy"></figure>
+            <p>If you change the schematic later, use <kbd>Update PCB</kbd> instead. It keeps the layout you’ve already done.</p>
+            <p>The screenshots here use a plain rectangle to keep things simple. Yours needs a shape of its own.</p>
+            <p>Select <strong>BoardOutLine</strong> in the layers panel.</p>
+            <figure class="shot shot-tall"><img src="/media/guide/9f20de70d8.webp" alt="EasyEDA's layers panel with BoardOutLine selected" width="1000" height="1377" loading="lazy"></figure>
+            <p>Draw the outline with the line tools, or import a shape with <kbd>File → Import → DXF</kbd>. You can turn a picture into a DXF with an online converter such as Convertio, then scale it to fit.</p>
+          </div>
+          <p>Give your board <strong>a custom outline</strong>, and keep it within <strong>100 × 100 mm</strong>.</p>
+        </section>
+
+        <section id="placing">
+          <h2>Place your parts</h2>
+          <figure class="shot" data-ed="easyeda"><img src="/media/guide/cac16711c0.webp" alt="EasyEDA's PCB tools panel" width="1000" height="587" loading="lazy"></figure>
+          <p>Drag every part inside the outline. The thin straight lines between pins, called ratlines, show what still needs connecting. Move and rotate parts so the ratlines are short and cross as little as possible.</p>
+          <ul>
+            <li>Press <kbd>R</kbd> to rotate a part.</li>
+            <li>Save often with <kbd>Ctrl + S</kbd> or <kbd>⌘ + S</kbd>.</li>
+          </ul>
+          <figure class="shot" data-ed="easyeda"><img src="/media/guide/066ff9acb3.webp" alt="Parts placed inside the board outline in EasyEDA, with ratlines between them" width="1000" height="583" loading="lazy"></figure>
+        </section>
+
+        <section id="routing">
+          <h2>Route the traces</h2>
+          <p>Traces are the copper paths that replace the ratlines. Route every trace on the <strong>bottom copper layer</strong>; the parts sit on top and their legs come through to the bottom.</p>
+          <div data-ed="kicad">
+            <ol>
+              <li>Select <code>B.Cu</code> in the layers panel.</li>
+              <li>Press <kbd>X</kbd> and click a pad with a ratline. KiCad highlights where it needs to go.</li>
+              <li>Draw the trace to the highlighted pad.</li>
+            </ol>
+          </div>
+          <div data-ed="easyeda">
+            <ol>
+              <li>Select <strong>BottomLayer</strong> in the layers panel.</li>
+              <li>Pick the wire tool and draw from pad to pad along each ratline.</li>
+            </ol>
+          </div>
+          <p>Traces on the same layer can’t cross. When one is in the way, move or rotate parts, or take the trace around the long way.</p>
+        </section>
+
+        <section id="art">
+          <h2>Add your art</h2>
+          <div data-ed="kicad">
+            <p>Select <code>F.Silkscreen</code> and use the text tool to add a name or a message.</p>
+            <figure class="shot"><img src="/media/guide/40af4f6bb8.webp" alt="Text being added on KiCad's front silkscreen layer" width="1000" height="715" loading="lazy"></figure>
+            <p>For pictures, convert an image with KiCad’s <strong>Image Converter</strong> and place it on <code>F.Silkscreen</code> or <code>B.Silkscreen</code>.</p>
+          </div>
+          <div data-ed="easyeda">
+            <p>Select <strong>TopSilkLayer</strong> and use the text tool to add a name or a message.</p>
+            <figure class="shot"><img src="/media/guide/28771d826d.webp" alt="Text being added on EasyEDA's top silkscreen layer" width="1000" height="550" loading="lazy"></figure>
+            <p>For pictures, select a silkscreen layer and use <kbd>File → Import → Image</kbd>.</p>
+            <figure class="shot"><img src="/media/guide/0eb5896b96.webp" alt="EasyEDA's image import dialog" width="1000" height="447" loading="lazy"></figure>
+            <figure class="shot"><img src="/media/guide/e246234326.webp" alt="A finished board in EasyEDA with custom silkscreen art" width="1000" height="486" loading="lazy"></figure>
+          </div>
+          <p>Make it yours: <strong>your own art</strong>, plus <strong>one change beyond this guide</strong>, like a different LED pattern or layout.</p>
+        </section>
+
+        <section id="drc">
+          <h2>Run the design rules check</h2>
+          <p>The design rules check (DRC) catches parts hanging off the board, traces too close together and missing connections. It can’t tell you whether the circuit works, only whether the board can be made.</p>
+          <div data-ed="kicad">
+            <figure class="shot"><img src="/media/guide/27ae076508.webp" alt="KiCad's Design Rules Checker window" width="1000" height="353" loading="lazy"></figure>
+            <p>Fix everything it reports. Common ones:</p>
+            <ul>
+              <li>Clearance: traces or pads too close together</li>
+              <li>Track width or annular ring too small</li>
+              <li>Hole and pad spacing</li>
+              <li>Copper too close to the board edge</li>
+              <li>Unconnected items or conflicting nets</li>
+              <li>Overlapping parts</li>
+            </ul>
+            <p>When it comes back clean, open <kbd>View → 3D Viewer</kbd> to see your finished board.</p>
+          </div>
+          <div data-ed="easyeda">
+            <p>Choose <kbd>Design → Design Rules Check</kbd>.</p>
+            <figure class="shot"><img src="/media/guide/45d9dc52cc.webp" alt="EasyEDA's Design menu with Design Rules Check" width="1000" height="463" loading="lazy"></figure>
+            <p>Fix everything it reports.</p>
+            <figure class="shot"><img src="/media/guide/ac4cbd4a86.webp" alt="EasyEDA's DRC results panel" width="1000" height="471" loading="lazy"></figure>
+            <p>When it comes back clean, open <kbd>View → 3D View</kbd> to see your finished board.</p>
+            <figure class="shot"><img src="/media/guide/50638b1bb9.webp" alt="3D view of the finished board in EasyEDA" width="1000" height="479" loading="lazy"></figure>
+          </div>
+        </section>
+
+        <section id="export">
+          <h2>Export your files</h2>
+          <div data-ed="kicad">
+            <p>Gather these:</p>
+            <ul>
+              <li><strong>A 3D render.</strong> In the 3D viewer, <kbd>Edit → Copy 3D Image</kbd> and save it.</li>
+              <li><strong>Your project files:</strong> <code>.kicad_pro</code>, <code>.kicad_sch</code> and <code>.kicad_pcb</code>.</li>
+              <li><strong>Gerbers</strong>, the files a board is made from:
+                <ol>
+                  <li>In the board editor, choose <kbd>File → Fabrication Outputs → Gerbers (.gbr)</kbd>.</li>
+                  <li>Pick an output folder, such as a new <code>gerbers</code> folder.</li>
+                  <li>Leave the layers as they are and click <kbd>Plot</kbd>.</li>
+                  <li>Click <kbd>Generate Drill Files</kbd>.</li>
+                  <li>Zip the folder.</li>
+                </ol>
+              </li>
+            </ul>
+          </div>
+          <div data-ed="easyeda">
+            <p>Save your 3D view as an image, then export these.</p>
+            <p><strong>Schematic as a PDF:</strong> in the schematic editor, <kbd>File → Export → PDF</kbd>.</p>
+            <figure class="shot"><img src="/media/guide/5e6decf5d2.webp" alt="EasyEDA exporting the schematic as a PDF" width="1000" height="453" loading="lazy"></figure>
+            <p><strong>Schematic file:</strong> in the schematic editor, <kbd>File → Export → EasyEDA</kbd>.</p>
+            <figure class="shot"><img src="/media/guide/4066809beb.webp" alt="EasyEDA exporting the schematic file" width="1000" height="620" loading="lazy"></figure>
+            <p><strong>Gerbers:</strong> in the board editor, <kbd>File → Generate PCB Fabrication File (Gerber)</kbd>.</p>
+            <figure class="shot"><img src="/media/guide/647519e77f.webp" alt="EasyEDA's Generate PCB Fabrication File option" width="1000" height="458" loading="lazy"></figure>
+            <p><strong>Board file:</strong> in the board editor, <kbd>File → Export → EasyEDA</kbd>.</p>
+            <figure class="shot"><img src="/media/guide/ab6f09e804.webp" alt="EasyEDA exporting the board file" width="1000" height="458" loading="lazy"></figure>
+          </div>
+        </section>
+
+        <section id="upload">
+          <h2>Upload to GitHub</h2>
+          <p>Open the repo you made at the start and choose <kbd>Add file → Upload files</kbd>.</p>
+          <figure class="shot"><img src="/media/guide/470145098f.webp" alt="GitHub's Add file menu with Upload files" width="1000" height="832" loading="lazy"></figure>
+          <p>Drag in everything you exported, then commit.</p>
+          <figure class="shot"><img src="/media/guide/8116375daf.webp" alt="Files dragged into GitHub's upload page" width="1000" height="611" loading="lazy"></figure>
+          <p>Last, edit your README and add your 3D render to it, so anyone opening the repo sees the board.</p>
+          <figure class="shot"><img src="/media/guide/383215c7b9.webp" alt="The edit button on a GitHub README" width="1000" height="494" loading="lazy"></figure>
+          <figure class="shot" data-ed="easyeda"><img src="/media/guide/11e08e488b.webp" alt="A 3D render dragged into the README editor on GitHub" width="1000" height="457" loading="lazy"></figure>
+        </section>
+
+        <section id="submit">
+          <h2>Submit your design</h2>
+          <p>Before you submit, check that your repo has:</p>
+          <ul class="checklist">
+            <li><label><input type="checkbox">Your design files and Gerbers</label></li>
+            <li><label><input type="checkbox">A 3D render in the README</label></li>
+            <li><label><input type="checkbox">A custom outline and your own art</label></li>
+            <li><label><input type="checkbox">One change beyond this guide</label></li>
+          </ul>
+          <button type="button" class="guide-link submit-button" disabled aria-describedby="submit-closed">Submit your design</button>
+          <p class="submit-closed" id="submit-closed">Submissions are closed.</p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="garland" aria-hidden="true"></div>
+    <div class="footer-inner">
+      <p class="footer-made">Made by teenagers, for teenagers at <a href="https://hackclub.com/">Hack Club</a>.</p>
+      <nav class="footer-links" aria-label="Footer">
+        <ul>
+          <li><a href="https://hackclub.com/">Hack Club</a></li>
+          <li><a href="https://hackclub.com/slack/">Slack</a></li>
+          <li><a href="https://hackclub.com/clubs/">Clubs</a></li>
+          <li><a href="https://hackathons.hackclub.com/">Hackathons</a></li>
+        </ul>
+        <ul>
+          <li><a href="https://forms.hackclub.com/bounty">Fulfillment bounty</a></li>
+          <li><a href="https://security.hackclub.com/">Security bounty</a></li>
+          <li><a href="https://hackclub.com/conduct">Code of Conduct</a></li>
+          <li><a href="https://hackclub.com/privacy-and-terms">Privacy &amp; Terms</a></li>
+        </ul>
+      </nav>
+      <p class="footer-legal">© 2026 Hack Club. Registered under The Hack Foundation, a 501(c)(3) nonprofit (EIN: 81-2908499).</p>
+    </div>
+  </footer>
+
+  <script src="/guide.js" defer></script>
+</body>
+</html>
